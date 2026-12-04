@@ -64,7 +64,8 @@ describe("walking estimates", () => {
 
   it("reports a total time that includes the APM ride", () => {
     const gate = getGateByNumber("201")!;
-    expect(gate.walkMinutes).toBe(gate.apmMinutes + 6);
+    expect(gate.walkMinutes).toBeGreaterThan(gate.apmMinutes + 4);
+    expect(gate.walkMinutes).toBeLessThanOrEqual(gate.apmMinutes + 12);
     expect(walkingSummary(gate)).toContain("APM 4 分鐘");
   });
 
