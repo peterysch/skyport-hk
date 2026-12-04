@@ -1,0 +1,168 @@
+import type { AirportInfo } from "./types";
+
+/**
+ * Common IATA airport codes shown on Hong Kong International Airport boards.
+ * Chinese names follow Hong Kong usage (traditional characters).
+ */
+const AIRPORTS: Record<string, Omit<AirportInfo, "code">> = {
+  HKG: { cityZh: "香港", cityEn: "Hong Kong", nameZh: "香港國際機場", region: "香港" },
+
+  // Greater China
+  PEK: { cityZh: "北京", cityEn: "Beijing", nameZh: "首都國際機場", region: "中國" },
+  PKX: { cityZh: "北京", cityEn: "Beijing", nameZh: "大興國際機場", region: "中國" },
+  PVG: { cityZh: "上海", cityEn: "Shanghai", nameZh: "浦東國際機場", region: "中國" },
+  SHA: { cityZh: "上海", cityEn: "Shanghai", nameZh: "虹橋國際機場", region: "中國" },
+  CAN: { cityZh: "廣州", cityEn: "Guangzhou", nameZh: "白雲國際機場", region: "中國" },
+  SZX: { cityZh: "深圳", cityEn: "Shenzhen", nameZh: "寶安國際機場", region: "中國" },
+  CTU: { cityZh: "成都", cityEn: "Chengdu", nameZh: "天府國際機場", region: "中國" },
+  CKG: { cityZh: "重慶", cityEn: "Chongqing", nameZh: "江北國際機場", region: "中國" },
+  XIY: { cityZh: "西安", cityEn: "Xi'an", nameZh: "咸陽國際機場", region: "中國" },
+  KMG: { cityZh: "昆明", cityEn: "Kunming", nameZh: "長水國際機場", region: "中國" },
+  HGH: { cityZh: "杭州", cityEn: "Hangzhou", nameZh: "蕭山國際機場", region: "中國" },
+  NKG: { cityZh: "南京", cityEn: "Nanjing", nameZh: "祿口國際機場", region: "中國" },
+  WUH: { cityZh: "武漢", cityEn: "Wuhan", nameZh: "天河國際機場", region: "中國" },
+  CSX: { cityZh: "長沙", cityEn: "Changsha", nameZh: "黃花國際機場", region: "中國" },
+  TAO: { cityZh: "青島", cityEn: "Qingdao", nameZh: "膠東國際機場", region: "中國" },
+  TSN: { cityZh: "天津", cityEn: "Tianjin", nameZh: "濱海國際機場", region: "中國" },
+  CGO: { cityZh: "鄭州", cityEn: "Zhengzhou", nameZh: "新鄭國際機場", region: "中國" },
+  HAK: { cityZh: "海口", cityEn: "Haikou", nameZh: "美蘭國際機場", region: "中國" },
+  SYX: { cityZh: "三亞", cityEn: "Sanya", nameZh: "鳳凰國際機場", region: "中國" },
+  XMN: { cityZh: "廈門", cityEn: "Xiamen", nameZh: "高崎國際機場", region: "中國" },
+  FOC: { cityZh: "福州", cityEn: "Fuzhou", nameZh: "長樂國際機場", region: "中國" },
+  NGB: { cityZh: "寧波", cityEn: "Ningbo", nameZh: "櫟社國際機場", region: "中國" },
+  WNZ: { cityZh: "溫州", cityEn: "Wenzhou", nameZh: "龍灣國際機場", region: "中國" },
+  WUX: { cityZh: "無錫", cityEn: "Wuxi", nameZh: "碩放國際機場", region: "中國" },
+  HFE: { cityZh: "合肥", cityEn: "Hefei", nameZh: "新橋國際機場", region: "中國" },
+  CZX: { cityZh: "常州", cityEn: "Changzhou", nameZh: "奔牛國際機場", region: "中國" },
+  YIH: { cityZh: "宜昌", cityEn: "Yichang", nameZh: "三峽機場", region: "中國" },
+  LJG: { cityZh: "麗江", cityEn: "Lijiang", nameZh: "三義國際機場", region: "中國" },
+  NNG: { cityZh: "南寧", cityEn: "Nanning", nameZh: "吳圩國際機場", region: "中國" },
+  KWL: { cityZh: "桂林", cityEn: "Guilin", nameZh: "兩江國際機場", region: "中國" },
+  KWE: { cityZh: "貴陽", cityEn: "Guiyang", nameZh: "龍洞堡國際機場", region: "中國" },
+  HLD: { cityZh: "海拉爾", cityEn: "Hailar", nameZh: "東山國際機場", region: "中國" },
+  HRB: { cityZh: "哈爾濱", cityEn: "Harbin", nameZh: "太平國際機場", region: "中國" },
+  DLC: { cityZh: "大連", cityEn: "Dalian", nameZh: "周水子國際機場", region: "中國" },
+  SHE: { cityZh: "瀋陽", cityEn: "Shenyang", nameZh: "桃仙國際機場", region: "中國" },
+  TPE: { cityZh: "台北", cityEn: "Taipei", nameZh: "桃園國際機場", region: "台灣" },
+  TSA: { cityZh: "台北", cityEn: "Taipei", nameZh: "松山機場", region: "台灣" },
+  KHH: { cityZh: "高雄", cityEn: "Kaohsiung", nameZh: "小港國際機場", region: "台灣" },
+  RMQ: { cityZh: "台中", cityEn: "Taichung", nameZh: "清泉崗機場", region: "台灣" },
+  MFM: { cityZh: "澳門", cityEn: "Macau", nameZh: "澳門國際機場", region: "澳門" },
+
+  // Asia
+  NRT: { cityZh: "東京", cityEn: "Tokyo", nameZh: "成田國際機場", region: "日本" },
+  HND: { cityZh: "東京", cityEn: "Tokyo", nameZh: "羽田機場", region: "日本" },
+  KIX: { cityZh: "大阪", cityEn: "Osaka", nameZh: "關西國際機場", region: "日本" },
+  ITM: { cityZh: "大阪", cityEn: "Osaka", nameZh: "伊丹機場", region: "日本" },
+  NGO: { cityZh: "名古屋", cityEn: "Nagoya", nameZh: "中部國際機場", region: "日本" },
+  FUK: { cityZh: "福岡", cityEn: "Fukuoka", nameZh: "福岡機場", region: "日本" },
+  CTS: { cityZh: "札幌", cityEn: "Sapporo", nameZh: "新千歲機場", region: "日本" },
+  OKA: { cityZh: "沖繩", cityEn: "Okinawa", nameZh: "那霸機場", region: "日本" },
+  HIJ: { cityZh: "廣島", cityEn: "Hiroshima", nameZh: "廣島機場", region: "日本" },
+  SDJ: { cityZh: "仙台", cityEn: "Sendai", nameZh: "仙台機場", region: "日本" },
+  ICN: { cityZh: "首爾", cityEn: "Seoul", nameZh: "仁川國際機場", region: "韓國" },
+  GMP: { cityZh: "首爾", cityEn: "Seoul", nameZh: "金浦國際機場", region: "韓國" },
+  PUS: { cityZh: "釜山", cityEn: "Busan", nameZh: "金海國際機場", region: "韓國" },
+  CJU: { cityZh: "濟州", cityEn: "Jeju", nameZh: "濟州國際機場", region: "韓國" },
+  TAE: { cityZh: "大邱", cityEn: "Daegu", nameZh: "大邱國際機場", region: "韓國" },
+  MNL: { cityZh: "馬尼拉", cityEn: "Manila", nameZh: "尼諾伊·阿基諾國際機場", region: "菲律賓" },
+  CEB: { cityZh: "宿霧", cityEn: "Cebu", nameZh: "麥克坦-宿霧國際機場", region: "菲律賓" },
+  DVO: { cityZh: "達沃", cityEn: "Davao", nameZh: "達沃國際機場", region: "菲律賓" },
+  ILO: { cityZh: "伊洛伊洛", cityEn: "Iloilo", nameZh: "伊洛伊洛國際機場", region: "菲律賓" },
+  CRK: { cityZh: "克拉克", cityEn: "Clark", nameZh: "克拉克國際機場", region: "菲律賓" },
+  SIN: { cityZh: "新加坡", cityEn: "Singapore", nameZh: "樟宜機場", region: "新加坡" },
+  BKK: { cityZh: "曼谷", cityEn: "Bangkok", nameZh: "素萬那普機場", region: "泰國" },
+  DMK: { cityZh: "曼谷", cityEn: "Bangkok", nameZh: "廊曼機場", region: "泰國" },
+  HKT: { cityZh: "布吉", cityEn: "Phuket", nameZh: "布吉國際機場", region: "泰國" },
+  CNX: { cityZh: "清邁", cityEn: "Chiang Mai", nameZh: "清邁國際機場", region: "泰國" },
+  USM: { cityZh: "蘇梅", cityEn: "Koh Samui", nameZh: "蘇梅國際機場", region: "泰國" },
+  TAK: { cityZh: "塔克", cityEn: "Tak", nameZh: "塔克機場", region: "泰國" },
+  KUL: { cityZh: "吉隆坡", cityEn: "Kuala Lumpur", nameZh: "吉隆坡國際機場", region: "馬來西亞" },
+  BKI: { cityZh: "亞庇", cityEn: "Kota Kinabalu", nameZh: "亞庇國際機場", region: "馬來西亞" },
+  PEN: { cityZh: "檳城", cityEn: "Penang", nameZh: "檳城國際機場", region: "馬來西亞" },
+  SZB: { cityZh: "梳邦", cityEn: "Subang", nameZh: "梳邦機場", region: "馬來西亞" },
+  CGK: { cityZh: "雅加達", cityEn: "Jakarta", nameZh: "蘇加諾-哈達國際機場", region: "印尼" },
+  DPS: { cityZh: "峇里島", cityEn: "Bali", nameZh: "伍拉·賴國際機場", region: "印尼" },
+  SUB: { cityZh: "泗水", cityEn: "Surabaya", nameZh: "朱安達國際機場", region: "印尼" },
+  HAN: { cityZh: "河內", cityEn: "Hanoi", nameZh: "內排國際機場", region: "越南" },
+  SGN: { cityZh: "胡志明市", cityEn: "Ho Chi Minh City", nameZh: "新山一國際機場", region: "越南" },
+  DAD: { cityZh: "峴港", cityEn: "Da Nang", nameZh: "峴港國際機場", region: "越南" },
+  PQC: { cityZh: "富國島", cityEn: "Phu Quoc", nameZh: "富國國際機場", region: "越南" },
+  BWN: { cityZh: "斯里巴加灣", cityEn: "Bandar Seri Begawan", nameZh: "汶萊國際機場", region: "汶萊" },
+  DEL: { cityZh: "新德里", cityEn: "Delhi", nameZh: "英迪拉·甘地國際機場", region: "印度" },
+  BOM: { cityZh: "孟買", cityEn: "Mumbai", nameZh: "賈特拉帕蒂·希瓦吉國際機場", region: "印度" },
+  BLR: { cityZh: "班加羅爾", cityEn: "Bengaluru", nameZh: "肯佩戈達國際機場", region: "印度" },
+  HYD: { cityZh: "海得拉巴", cityEn: "Hyderabad", nameZh: "拉吉夫·甘地國際機場", region: "印度" },
+  MAA: { cityZh: "金奈", cityEn: "Chennai", nameZh: "金奈國際機場", region: "印度" },
+  CMB: { cityZh: "科倫坡", cityEn: "Colombo", nameZh: "班達拉奈克國際機場", region: "斯里蘭卡" },
+  KTM: { cityZh: "加德滿都", cityEn: "Kathmandu", nameZh: "特里布萬國際機場", region: "尼泊爾" },
+  KTI: { cityZh: "金邊", cityEn: "Phnom Penh", nameZh: "德崇國際機場", region: "柬埔寨" },
+  RGN: { cityZh: "仰光", cityEn: "Yangon", nameZh: "仰光國際機場", region: "緬甸" },
+  POM: { cityZh: "莫爾茲比港", cityEn: "Port Moresby", nameZh: "傑克遜斯國際機場", region: "巴布亞新畿內亞" },
+  ROR: { cityZh: "帛琉", cityEn: "Palau", nameZh: "羅曼·莫圖切爾國際機場", region: "帛琉" },
+  NAN: { cityZh: "楠迪", cityEn: "Nadi", nameZh: "楠迪國際機場", region: "斐濟" },
+  UBN: { cityZh: "烏蘭巴托", cityEn: "Ulaanbaatar", nameZh: "成吉思汗國際機場", region: "蒙古" },
+
+  // Middle East
+  DXB: { cityZh: "迪拜", cityEn: "Dubai", nameZh: "迪拜國際機場", region: "阿聯酋" },
+  AUH: { cityZh: "阿布扎比", cityEn: "Abu Dhabi", nameZh: "扎耶德國際機場", region: "阿聯酋" },
+  DOH: { cityZh: "多哈", cityEn: "Doha", nameZh: "哈馬德國際機場", region: "卡塔爾" },
+  IST: { cityZh: "伊斯坦堡", cityEn: "Istanbul", nameZh: "伊斯坦堡機場", region: "土耳其" },
+
+  // Europe
+  LHR: { cityZh: "倫敦", cityEn: "London", nameZh: "希斯路機場", region: "英國" },
+  LGW: { cityZh: "倫敦", cityEn: "London", nameZh: "格域機場", region: "英國" },
+  MAN: { cityZh: "曼徹斯特", cityEn: "Manchester", nameZh: "曼徹斯特機場", region: "英國" },
+  CDG: { cityZh: "巴黎", cityEn: "Paris", nameZh: "戴高樂機場", region: "法國" },
+  FRA: { cityZh: "法蘭克福", cityEn: "Frankfurt", nameZh: "法蘭克福機場", region: "德國" },
+  MUC: { cityZh: "慕尼黑", cityEn: "Munich", nameZh: "慕尼黑機場", region: "德國" },
+  AMS: { cityZh: "阿姆斯特丹", cityEn: "Amsterdam", nameZh: "史基浦機場", region: "荷蘭" },
+  ZRH: { cityZh: "蘇黎世", cityEn: "Zurich", nameZh: "蘇黎世機場", region: "瑞士" },
+  HEL: { cityZh: "赫爾辛基", cityEn: "Helsinki", nameZh: "赫爾辛基機場", region: "芬蘭" },
+  MAD: { cityZh: "馬德里", cityEn: "Madrid", nameZh: "巴拉哈斯機場", region: "西班牙" },
+  BCN: { cityZh: "巴塞隆拿", cityEn: "Barcelona", nameZh: "埃爾普拉特機場", region: "西班牙" },
+  MXP: { cityZh: "米蘭", cityEn: "Milan", nameZh: "馬爾彭薩機場", region: "意大利" },
+  FCO: { cityZh: "羅馬", cityEn: "Rome", nameZh: "菲烏米奇諾機場", region: "意大利" },
+  LIS: { cityZh: "里斯本", cityEn: "Lisbon", nameZh: "里斯本機場", region: "葡萄牙" },
+  SVO: { cityZh: "莫斯科", cityEn: "Moscow", nameZh: "謝列梅捷沃國際機場", region: "俄羅斯" },
+  VIE: { cityZh: "維也納", cityEn: "Vienna", nameZh: "維也納國際機場", region: "奧地利" },
+  BRU: { cityZh: "布魯塞爾", cityEn: "Brussels", nameZh: "布魯塞爾機場", region: "比利時" },
+  CPH: { cityZh: "哥本哈根", cityEn: "Copenhagen", nameZh: "哥本哈根機場", region: "丹麥" },
+  ARN: { cityZh: "斯德哥爾摩", cityEn: "Stockholm", nameZh: "阿蘭達機場", region: "瑞典" },
+  OSL: { cityZh: "奧斯陸", cityEn: "Oslo", nameZh: "加勒穆恩機場", region: "挪威" },
+  JNB: { cityZh: "約翰內斯堡", cityEn: "Johannesburg", nameZh: "奧利弗·坦博國際機場", region: "南非" },
+  ADD: { cityZh: "亞的斯亞貝巴", cityEn: "Addis Ababa", nameZh: "博萊國際機場", region: "埃塞俄比亞" },
+
+  // Americas
+  JFK: { cityZh: "紐約", cityEn: "New York", nameZh: "甘迺迪國際機場", region: "美國" },
+  EWR: { cityZh: "紐約", cityEn: "New York", nameZh: "紐瓦克自由國際機場", region: "美國" },
+  LAX: { cityZh: "洛杉磯", cityEn: "Los Angeles", nameZh: "洛杉磯國際機場", region: "美國" },
+  SFO: { cityZh: "三藩市", cityEn: "San Francisco", nameZh: "三藩市國際機場", region: "美國" },
+  ORD: { cityZh: "芝加哥", cityEn: "Chicago", nameZh: "奧黑爾國際機場", region: "美國" },
+  DFW: { cityZh: "達拉斯", cityEn: "Dallas", nameZh: "達拉斯沃斯堡國際機場", region: "美國" },
+  BOS: { cityZh: "波士頓", cityEn: "Boston", nameZh: "洛根國際機場", region: "美國" },
+  SEA: { cityZh: "西雅圖", cityEn: "Seattle", nameZh: "塔科馬國際機場", region: "美國" },
+  YVR: { cityZh: "溫哥華", cityEn: "Vancouver", nameZh: "溫哥華國際機場", region: "加拿大" },
+  YYZ: { cityZh: "多倫多", cityEn: "Toronto", nameZh: "多倫多皮爾遜國際機場", region: "加拿大" },
+
+  // Oceania
+  SYD: { cityZh: "悉尼", cityEn: "Sydney", nameZh: "悉尼機場", region: "澳洲" },
+  MEL: { cityZh: "墨爾本", cityEn: "Melbourne", nameZh: "墨爾本機場", region: "澳洲" },
+  BNE: { cityZh: "布里斯班", cityEn: "Brisbane", nameZh: "布里斯班機場", region: "澳洲" },
+  PER: { cityZh: "珀斯", cityEn: "Perth", nameZh: "珀斯機場", region: "澳洲" },
+  ADL: { cityZh: "阿德萊德", cityEn: "Adelaide", nameZh: "阿德萊德機場", region: "澳洲" },
+  AKL: { cityZh: "奧克蘭", cityEn: "Auckland", nameZh: "奧克蘭機場", region: "新西蘭" },
+  CHC: { cityZh: "基督城", cityEn: "Christchurch", nameZh: "基督城國際機場", region: "新西蘭" },
+};
+
+export function getAirport(code: string | undefined | null): AirportInfo {
+  const key = (code ?? "").trim().toUpperCase();
+  const found = AIRPORTS[key];
+  if (found) return { code: key, ...found };
+  if (!key) {
+    return { code: "—", cityZh: "待定", cityEn: "Unknown", nameZh: "待定目的地", region: "" };
+  }
+  return { code: key, cityZh: key, cityEn: key, nameZh: key, region: "" };
+}
+
+export const AIRPORT_CODES = Object.keys(AIRPORTS);
