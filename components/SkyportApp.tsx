@@ -14,6 +14,7 @@ import { Controls } from "./Controls";
 import { Header } from "./Header";
 import { PinnedFlights } from "./PinnedFlights";
 import { TerminalMap } from "./TerminalMap";
+import { TravelMode } from "./TravelMode";
 import { useFlights } from "./useFlights";
 import { usePins } from "./usePins";
 import { RefreshIcon } from "./Icons";
@@ -232,10 +233,15 @@ export default function SkyportApp() {
           </div>
         </div>
 
+        <div className="mt-5">
+          <TravelMode />
+        </div>
+
         <footer className="mt-8 border-t border-line pt-4 text-[9.5px] leading-relaxed text-muted">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p>
-              資料來源：香港機場管理局（HKIA）· 所有時間均為香港時間 HKT · 航班資料僅供參考，實際安排以機場及航空公司公佈為準。
+              資料來源：香港機場管理局（HKIA）、香港金融管理局（HKMA，每日匯率）· 所有時間均為香港時間 HKT ·
+              航班及匯率資料僅供參考，實際安排以機場、航空公司及找換店／銀行公佈為準。
             </p>
             <p className="font-medium text-navy/60">SkyPort HK · 香港機場實況通</p>
           </div>
