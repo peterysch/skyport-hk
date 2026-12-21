@@ -33,15 +33,18 @@ export function Header() {
         <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="SkyPort HK 首頁">
           <PlaneIcon className="h-[26px] w-[26px] shrink-0 -rotate-45 text-white sm:h-[28px] sm:w-[28px]" />
           <span className="min-w-0">
-            <span className="flex items-baseline gap-2">
+            <span className="flex items-baseline gap-1.5 whitespace-nowrap sm:gap-2">
               <span className="whitespace-nowrap text-[17px] font-semibold tracking-[0.16em] sm:text-[19px]">
                 SKYPORT HK
+              </span>
+              <span className="whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-white/70 sm:text-[11px] sm:tracking-[0.12em]">
+                香港機場實況通
               </span>
               <span className="hidden rounded-[3px] bg-white/10 px-1.5 py-[1px] text-[8px] font-semibold tracking-[0.18em] text-white/70 sm:inline">
                 LIVE
               </span>
             </span>
-            <span className="mt-[1px] block truncate text-[7.5px] font-medium uppercase tracking-[0.26em] text-white/45 sm:text-[8px]">
+            <span className="mt-[1px] block truncate text-[7px] font-medium uppercase tracking-[0.12em] text-white/45 sm:text-[8px] sm:tracking-[0.26em]">
               香港國際機場 · HONG KONG INTERNATIONAL AIRPORT
             </span>
           </span>
